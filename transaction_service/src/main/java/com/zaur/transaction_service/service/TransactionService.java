@@ -4,6 +4,7 @@ package com.zaur.transaction_service.service;
 import com.zaur.transaction_service.dto.BalanceResponse;
 import com.zaur.transaction_service.dto.TransactionRequest;
 import com.zaur.transaction_service.dto.TransactionResponse;
+import com.zaur.transaction_service.exception.InvalidDateRangeException;
 import com.zaur.transaction_service.exception.TransactionNotFoundException;
 import com.zaur.transaction_service.mapper.TransactionMapper;
 import com.zaur.transaction_service.model.Currency;
@@ -19,6 +20,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -104,5 +106,21 @@ public class TransactionService {
                             .build();
                 })
                 .toList();
+    }
+
+    public List<TransactionResponse> getTransactionsBetweenDates(LocalDate dateAfter, LocalDate dateBefore){
+        if (dateAfter.isAfter(dateBefore)){
+            throw new InvalidDateRangeException("Invalid date!");
+        }
+        UUID authUserId = getAuthenticatedUser().getId();
+
+        List<Transaction> transactionList = transactionRepository.findByUserIdAndDateBetween(authUserId, dateAfter, dateBefore);
+
+        List<TransactionResponse> transactionResponses = new ArrayList<>();
+
+        for (Transaction t: transactionList){
+            transactionResponses.add(transactionMapper.transactionToResponse(t));
+        }
+        return transactionResponses;
     }
 }
