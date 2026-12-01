@@ -79,4 +79,15 @@ public class GlobalExceptionHandler{
 
         return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(InvalidDateRangeException.class)
+    public  ResponseEntity<ErrorResponse> handleInvalidDateRangeException(InvalidDateRangeException ex){
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .message(ex.getMessage())
+                .status(400)
+                .timestamp(LocalDateTime.now())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+    }
 }

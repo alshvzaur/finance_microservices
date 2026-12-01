@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -47,5 +48,12 @@ public class TransactionController {
     @GetMapping("/summary")
     public List<BalanceResponse> getSummary() {
         return transactionService.getSummary();
+    }
+
+    @GetMapping("/period")
+    public List<TransactionResponse> getTransactionsByPeriod(
+            @RequestParam LocalDate from,
+            @RequestParam LocalDate to) {
+        return transactionService.getTransactionsBetweenDates(from, to);
     }
 }

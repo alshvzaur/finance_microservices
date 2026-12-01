@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,4 +23,6 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID> 
     GROUP BY t.currency, t.type
 """)
     List<Object[]> getTransactionSummaryByUserId(@Param("userId") UUID userId);
+
+    List<Transaction> findByUserIdAndDateBetween(UUID userId, LocalDate dateAfter, LocalDate dateBefore);
 }
